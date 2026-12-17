@@ -1,0 +1,12 @@
+{
+  "name": "vulnerable-api",
+  "version": "1.0.0",
+  "description": "API deliberadamente vulnerable (API1, API2, API5)",
+  "main": "app.js",
+  "scripts": {
+    "start": "node app.js"
+  },
+  "dependencies": {
+    "express": "4.18.0"
+  }
+}

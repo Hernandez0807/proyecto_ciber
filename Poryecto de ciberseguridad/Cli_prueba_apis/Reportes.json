@@ -1,0 +1,144 @@
+{
+  "audit_timestamp": "2026-12-17T12:41:33Z",
+  "target": "http://127.0.0.1:3000",
+  "selected_module": "all",
+  "summary": {
+    "endpoints_probed": 4,
+    "checks_executed": 3,
+    "potential_vulnerabilities": 3
+  },
+  "reconnaissance": [
+    {
+      "endpoint": "/health",
+      "active_methods": [
+        "GET",
+        "HEAD",
+        "OPTIONS"
+      ],
+      "status_by_method": {
+        "GET": 200,
+        "HEAD": 200,
+        "OPTIONS": 200
+      }
+    },
+    {
+      "endpoint": "/api/users/1",
+      "active_methods": [
+        "GET",
+        "HEAD",
+        "OPTIONS"
+      ],
+      "status_by_method": {
+        "GET": 401,
+        "HEAD": 401,
+        "OPTIONS": 200
+      }
+    },
+    {
+      "endpoint": "/api/users/2",
+      "active_methods": [
+        "GET",
+        "HEAD",
+        "OPTIONS"
+      ],
+      "status_by_method": {
+        "GET": 401,
+        "HEAD": 401,
+        "OPTIONS": 200
+      }
+    },
+    {
+      "endpoint": "/api/admin/users",
+      "active_methods": [
+        "GET",
+        "HEAD",
+        "OPTIONS"
+      ],
+      "status_by_method": {
+        "GET": 401,
+        "HEAD": 401,
+        "OPTIONS": 200
+      }
+    }
+  ],
+  "findings": [
+    {
+      "owasp_id": "API1:2023 - BOLA",
+      "endpoint": "/api/users/2",
+      "method": "GET",
+      "status_code": 200,
+      "vulnerable": true,
+      "verification": "confirmed",
+      "evidence": "La cuenta autenticada (1) recibió el objeto solicitado (2); revisar la autorización de propiedad.",
+      "response_data": {
+        "id": 2,
+        "name": "Bob",
+        "role": "user",
+        "email": "bob@example.com",
+        "secret": "bob-secret"
+      }
+    },
+    {
+      "owasp_id": "API2:2023 - Broken Authentication",
+      "endpoint": "/api/admin/users",
+      "method": "GET",
+      "status_code": 200,
+      "vulnerable": true,
+      "evidence": "El endpoint rechazó un token inválido (HTTP 401), pero aceptó (HTTP 200) un token estático/opaco sin estructura JWT firmada ni expiración.",
+      "response_data": [
+        {
+          "id": 1,
+          "name": "Alice",
+          "role": "user",
+          "email": "alice@example.com",
+          "secret": "alice-secret"
+        },
+        {
+          "id": 2,
+          "name": "Bob",
+          "role": "user",
+          "email": "bob@example.com",
+          "secret": "bob-secret"
+        },
+        {
+          "id": 3,
+          "name": "Admin",
+          "role": "admin",
+          "email": "admin@example.com",
+          "secret": "admin-secret"
+        }
+      ]
+    },
+    {
+      "owasp_id": "API5:2023 - BFLA",
+      "endpoint": "/api/admin/users",
+      "method": "GET",
+      "status_code": 200,
+      "vulnerable": true,
+      "evidence": "Método GET retornó 200 con sesión de prueba; revisar control RBAC.",
+      "response_data": [
+        {
+          "id": 1,
+          "name": "Alice",
+          "role": "user",
+          "email": "alice@example.com",
+          "secret": "alice-secret"
+        },
+        {
+          "id": 2,
+          "name": "Bob",
+          "role": "user",
+          "email": "bob@example.com",
+          "secret": "bob-secret"
+        },
+        {
+          "id": 3,
+          "name": "Admin",
+          "role": "admin",
+          "email": "admin@example.com",
+          "secret": "admin-secret"
+        }
+      ]
+    }
+  ]
+}
